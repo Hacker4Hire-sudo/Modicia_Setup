@@ -1,0 +1,37 @@
+# i3status configuration file for Desktop
+general {
+    colors = true
+    interval = 5
+}
+
+# Order of modules for a Desktop setup
+order += "disk /"
+order += "ethernet _first_"
+order += "load"
+order += "memory"
+order += "tztime local"
+
+# Display Ethernet status (shows IP or "down")
+ethernet _first_ {
+    format_up = " E: %ip "
+    format_down = " E: down "
+}
+
+disk "/" {
+    format = " Disk: %avail "
+}
+
+load {
+    format = " CPU: %1min "
+}
+
+memory {
+    format = " RAM: %used "
+    threshold_degraded = "1G"
+    format_degraded = " MEMORY LOW: %free "
+}
+
+# 12-hour time format with AM/PM and no seconds
+tztime local {
+    format = " %h %d, %I:%M %p "
+}

@@ -1,0 +1,205 @@
+# i3 config file (v4.24) - Optimized by Gemini System Architect
+#
+# Modifier key: Mod4 = Windows/Super key
+set $mod Mod4
+
+# --- Typography ---
+font pango:DejaVu Sans Mono 14, FontAwesome 14
+
+# --- Visuals ---
+default_border pixel 0
+default_floating_border pixel 0
+gaps inner 10
+gaps outer 5
+
+# --- Workspace Definitions ---
+set $ws1 "1: TERM"
+set $ws2 "2: WEB"
+set $ws3 "3: CODE"
+set $ws4 "4: FILES"
+set $ws5 "5: GFX"
+set $ws6 "6: MEDIA"
+set $ws7 "7: OFFICE"
+set $ws8 "8: SYS"
+
+# --- Autostart ---
+exec_always --no-startup-id feh --bg-fill /home/hacker4hire/Pictures/Wall3.png
+exec_always --no-startup-id /usr/bin/lxqt-policykit-agent &
+exec_always --no-startup-id picom --backend glx --vsync --use-damage --blur-method kernel --blur-strength 3 &
+
+# Start the minimal clock Conky
+exec --no-startup-id conky -c ~/.config/conky/clock.conkyrc
+
+# System Tray Applets (startup delay removed for performance)
+exec --no-startup-id nm-applet
+exec --no-startup-id blueman-applet
+exec --no-startup-id volumeicon
+
+# Launch btop scratchpad window on startup (will be hidden by a rule below)
+exec --no-startup-id kitty --class btop-scratch -e btop
+
+# Login sound (disabled for faster startup)
+exec --no-startup-id paplay /usr/share/sounds/desktop-login.oga
+
+# --- Keybindings ---
+# Launch terminal
+bindsym $mod+Return exec ~/.local/kitty.app/bin/kitty
+
+# Launch Rofi (Application Launcher)
+bindsym $mod+d exec --no-startup-id rofi -show drun -show-icons -theme Arc-Dark
+
+# Launch Rofi Video Picker
+bindsym $mod+Shift+v exec --no-startup-id ~/rofi_mpv.sh
+
+# Update System Manual
+bindsym $mod+Shift+u exec --no-startup-id ~/.local/kitty.app/bin/kitty -e ~/update_manual.sh
+
+# Keybind to launch it
+bindsym $mod+Escape exec --no-startup-id ~/show_manual.sh
+
+# Launch Chrome
+bindsym $mod+b exec --no-startup-id google-chrome-stable
+
+# Launch Nemo (File Manager)
+bindsym $mod+e exec --no-startup-id nemo
+
+# Kill focused window
+bindsym $mod+Shift+q kill
+
+# Powermenu launch
+bindsym $mod+Shift+e exec ~/.local/bin/powermenu.sh
+
+# --- Scratchpad Keybindings ---
+# General-purpose scratchpad:
+# 1. Focus the window you want to use as a scratchpad.
+# 2. Press $mod+Shift+minus to "demote" it to the scratchpad area.
+# 3. Press $mod+minus anytime to toggle its visibility.
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+bindsym $mod+t exec --no-startup-id ~/toggle_clock.sh
+
+# Dedicated btop scratchpad:
+# Press $mod+grave to toggle the btop system monitor.
+bindsym $mod+grave scratchpad show [instance="btop-scratch"]
+
+# --- Focus, Splitting, and Layout ---
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+g split h
+bindsym $mod+v split v
+
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+q layout toggle_split
+
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+
+# --- Workspace Navigation ---
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+
+# --- System Control ---
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# --- Window & Workspace Rules ---
+# NOTE: Some class names are best-guesses. Use `xprop WM_CLASS` on a window to get the exact name if a rule doesn't work.
+
+# Assign applications to workspaces
+assign [class="kitty"] $ws1
+assign [class="Google-chrome"] $ws2
+assign [class="Geany"] $ws3
+assign [class="Nemo"] $ws4
+assign [class="Gimp-2.10"] $ws5
+assign [class="krita"] $ws5
+assign [class="Inkscape"] $ws5
+assign [class="obs"] $ws6
+assign [class="vlc"] $ws6
+assign [class="Fred TV"] $ws6
+assign [class="libreoffice-writer"] $ws7
+assign [class="libreoffice-calc"] $ws7
+assign [class="libreoffice-impress"] $ws7
+assign [class="Stacer"] $ws8
+assign [class="GParted"] $ws8
+
+# Make specific windows float
+for_window [class="Rofi"] floating enable
+for_window [class="Pavucontrol"] floating enable
+for_window [class="Blueman-manager"] floating enable
+for_window [class="Gnome-calculator"] floating enable
+for_window [class="Gnome-system-monitor"] floating enable
+for_window [class="Nemo-compare"] floating enable
+for_window [class="Meld"] floating enable
+for_window [class="Font-manager"] floating enable
+for_window [class="Stacer"] floating enable, resize set 900 700, move position center
+for_window [class="GParted"] floating enable; resize set 800 600; move position center
+for_window [class="lxqt-sudo"] floating enable
+for_window [instance="mpvk"] floating enable
+for_window [class="Fred TV"] fullscreen enable
+for_window [class="Audacious"] floating enable
+for_window [class="Rhythmbox"] floating enable
+for_window [class="system_manual"] floating enable, resize set 800 600, move position center
+
+# Scratchpad window rules
+# This rule finds the btop instance, makes it a floating scratchpad, centers it, and hides it.
+for_window [instance="btop-scratch"] floating enable; resize set 1200 800; move position center; move scratchpad
+
+# Lock Screen
+bindsym $mod+Shift+x exec --no-startup-id /home/hacker4hire/lock_screen.sh
+
+# Auto-lock screen after 10 minutes of inactivity using xidle
+exec --no-startup-id xidle -timeout 600 -program "/home/hacker4hire/lock_screen.sh"
+
+# --- Bar Configuration ---
+bar {
+    status_command i3status -c /home/hacker4hire/.config/i3status/config
+    font pango:DejaVu Sans Mono 14, FontAwesome 14
+    position bottom
+    tray_padding 4
+
+    colors {
+        background #282a36
+        statusline #00ffff
+        separator  #ffcc00
+
+        #                  border  bg      text
+        focused_workspace  #00ffff #00ffff #000000
+        active_workspace   #44475a #44475a #f8f8f2
+        inactive_workspace #282a36 #282a36 #bfbfbf
+        urgent_workspace   #ff5555 #ff5555 #f8f8f2
+    }
+}
